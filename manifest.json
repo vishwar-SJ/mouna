@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "GMeet Sign Language Translator",
+  "version": "1.0",
+  "description": "Displays sign language videos in the corner during Google Meet calls for spoken words",
+  "permissions": ["activeTab", "microphone"],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "GMeet Sign Controls",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["videos/*"],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMeet Sign Language Extension - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        p {
+            line-height: 1.6;
+            color: #333;
+        }
+        .instruction {
+            background: #e8f5e9;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .status.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>GMeet Sign Language Extension - Test Page</h1>
+        
+        <div class="instruction">
+            <strong>Test Instructions:</strong>
+            <ol>
+                <li>Ensure the extension is loaded in Chrome (check chrome://extensions/)</li>
+                <li>Allow microphone permissions when prompted</li>
+                <li>Speak clearly into your microphone</li>
+                <li>Try words like: "hello", "thank", "good", "computer"</li>
+                <li>For unknown words, they will be spelled out (e.g., "water" → W-A-T-E-R)</li>
+            </ol>
+        </div>
+
+        <div class="status" id="extensionStatus">
+            <strong>Extension Status:</strong> Check the console (F12) for logs
+        </div>
+
+        <h2>How to Debug:</h2>
+        <ol>
+            <li>Open Developer Tools: Press <code>F12</code></li>
+            <li>Go to <strong>Console</strong> tab</li>
+            <li>Look for these messages:
+                <ul>
+                    <li>"Sign Extension loaded on GMeet" - Script loaded ✓</li>
+                    <li>"Starting speech recognition" - Page loaded ✓</li>
+                    <li>"Speech recognition started" - Microphone active ✓</li>
+                    <li>"Word detected: [word]" - Speech recognized ✓</li>
+                    <li>"Playing video for: [word]" - Video found and queued ✓</li>
+                    <li>"Overlay created and appended to body" - Corner box created ✓</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>If Not Working:</h2>
+        <ul>
+            <li><strong>No "Sign Extension loaded" message:</strong> Extension not loaded properly. Reload from chrome://extensions/</li>
+            <li><strong>No "Speech recognition started":</strong> Allow microphone permission (camera icon in address bar)</li>
+            <li><strong>Words detected but no videos:</strong> Check Videos folder exists in extension directory</li>
+            <li><strong>Videos not playing:</strong> Open the Network tab in DevTools to check if videos load correctly</li>
+        </ul>
+
+        <h2>Expected Behavior:</h2>
+        <p>The <strong>green-bordered video box</strong> should appear in the bottom-right corner of this page and stay there. When you speak words, videos will play inside this box.</p>
+    </div>
+
+    <script>
+        // Update status when extension loads
+        setTimeout(() => {
+            const status = document.getElementById('extensionStatus');
+            if (window.chrome && window.chrome.runtime) {
+                status.classList.add('success');
+                status.innerHTML += '<br>✓ Chrome extension environment detected';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

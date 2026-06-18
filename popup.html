@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GMeet Sign Controls</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 12px;
+      width: 220px;
+      font-family: Segoe UI, Tahoma, sans-serif;
+      background: #0f1115;
+      color: #f4f6f8;
+    }
+
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2e7d32;
+      color: #fff;
+    }
+
+    button:hover {
+      background: #388e3c;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #d0d7de;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sign Box Control</h1>
+  <button id="showOverlayBtn" type="button">Show Sign Box</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
